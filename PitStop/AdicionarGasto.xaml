@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PitStop.AdicionarGasto"
+             Title="Adicionar Gasto"
+             BackgroundColor="White">
+
+    <ContentPage.Resources>
+        <Style TargetType="Entry">
+            <Setter Property="TextColor" Value="Black" />
+        </Style>
+    </ContentPage.Resources>
+
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Label Text="Novo gasto" FontSize="26" FontAttributes="Bold" TextColor="#23784F" />
+            <Label Text="Descrição" TextColor="Black"/>
+            <Entry x:Name="txtDescricao" Placeholder="Ex.: Troca de óleo" />
+            <Label Text="Categoria" TextColor="Black"/>
+            <Picker x:Name="pickerCategoria" Title="Selecione uma categoria" TextColor="Black">
+                <Picker.Items>
+                    <x:String>Combustível</x:String>
+                    <x:String>Manutenção</x:String>
+                    <x:String>Documentação</x:String>
+                    <x:String>Seguro</x:String>
+                    <x:String>Outros</x:String>
+                </Picker.Items>
+            </Picker>
+            <Label Text="Valor (R$)" TextColor="Black"/>
+            <Entry x:Name="txtValor" Placeholder="0,00" Keyboard="Numeric" />
+            <Label Text="Quilometragem atual" TextColor="Black"/>
+            <Entry x:Name="txtQuilometragem" Placeholder="Ex.: 45200" Keyboard="Numeric" />
+            <Label Text="Data do gasto" TextColor="Black"/>
+            <DatePicker x:Name="dateGasto" Format="dd/MM/yyyy" TextColor="Black"/>
+            <Button x:Name="btnSalvarGasto" 
+                    Text="Salvar gasto" BackgroundColor="#23784F" 
+                    TextColor="White" FontAttributes="Bold" 
+                    CornerRadius="12" 
+                    Clicked="btnSalvarGasto_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
