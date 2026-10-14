@@ -130,5 +130,16 @@
 
             lbCustoPorKM.Text = custoPorKM.ToString("C2");
         }
+
+        private async void btHistoricoGastos_Clicked(object sender, EventArgs e)
+        {
+            if (pickerVeiculos.SelectedItem is not Veiculo veiculo)
+            {
+                await DisplayAlert("Atenção", "Selecione um veículo primeiro.", "OK");
+                return;
+            }
+
+            await Navigation.PushAsync(new HistoricoGastos(veiculo.Id));
+        }
     }
 }

@@ -43,4 +43,14 @@ public class BancoDados
             .Where(g => g.VeiculoId == veiculoId)
             .ToListAsync();
     }
+
+    public Task<int> AtualizarGasto(Gasto gasto)
+    {
+        return conexao.UpdateAsync(gasto);
+    }
+
+    public Task<int> ExcluirGasto(Gasto gasto)
+    {
+        return conexao.DeleteAsync(gasto);
+    }
 }

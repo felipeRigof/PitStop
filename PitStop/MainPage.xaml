@@ -154,7 +154,19 @@
                 FontSize="16"
                 FontAttributes="Bold"
                 CornerRadius="12"
-                Clicked="btnMeusVeiculos_Clicked" />    
+                Clicked="btnMeusVeiculos_Clicked" />
+
+            <Button
+                x:Name="btHistoricoGastos"
+                Text="Histórico de Gastos"
+                BackgroundColor="White"
+                TextColor="#23784F"
+                BorderColor="#23784F"
+                BorderWidth="1"
+                FontSize="16"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                Clicked="btHistoricoGastos_Clicked" />
 
             <Button
                 x:Name="btAddGasto"

@@ -11,6 +11,19 @@ public partial class AdicionarGasto : ContentPage
         this.veiculoId = veiculoId;
     }
 
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        var gastos = await bancoDados.ListarGastosPorVeiculo(veiculoId);
+
+        int ultimaKm = gastos.Any()
+            ? gastos.Max(g => g.Quilometragem)
+            : 0;
+
+        txtQuilometragem.Placeholder = $"Última quilometragem: {ultimaKm} km";
+    }
+
     private async void btnSalvarGasto_Clicked(object sender, EventArgs e)
     {
         if (string.IsNullOrWhiteSpace(txtDescricao.Text))
