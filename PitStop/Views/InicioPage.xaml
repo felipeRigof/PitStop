@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Pitstop.Views.InicioPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Pitstop.ViewModels"
+    x:DataType="vm:InicioViewModel"
+    Title="Início">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+            <Image Source="pitstop_logo.png" HeightRequest="120" HorizontalOptions="Center" />
+            <Label Text="PITSTOP" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Controle de manutenção veicular" TextColor="Gray" HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Grid.Row="0" Grid.Column="0" Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding TotalVeiculos}" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Veículos" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding TotalManutencoes}" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Manutenções" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding GastoTotal, StringFormat='R$ {0:N2}'}" FontSize="20" FontAttributes="Bold" />
+                        <Label Text="Gasto total" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding Alertas}" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Alertas de lembrete" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="Meus veículos" Command="{Binding IrParaVeiculosCommand}" />
+            <Button Text="Manutenções" Command="{Binding IrParaManutencoesCommand}" />
+            <Button Text="Lembretes" Command="{Binding IrParaLembretesCommand}" />
+            <Button Text="Relatório de custos" Command="{Binding IrParaRelatorioCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

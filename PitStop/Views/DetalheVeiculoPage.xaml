@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Pitstop.Views.DetalheVeiculoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Pitstop.ViewModels"
+    xmlns:models="clr-namespace:Pitstop.Models"
+    x:DataType="vm:DetalheVeiculoViewModel"
+    Title="Detalhes do veículo">
+
+    <CollectionView
+        Margin="12"
+        ItemsSource="{Binding Manutencoes}"
+        SelectionMode="Single"
+        SelectedItem="{Binding ManutencaoSelecionada}">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="12" Padding="0,0,0,12">
+                <Border Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <Grid ColumnDefinitions="96,*" ColumnSpacing="14">
+                        <Image Grid.Column="0" Source="{Binding FotoExibicao}" HeightRequest="96" WidthRequest="96" Aspect="AspectFill" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Nome}" FontSize="20" FontAttributes="Bold" />
+                            <Label Text="{Binding Resumo}" TextColor="Gray" />
+                            <Label Text="{Binding KmTexto}" />
+                            <Label Text="{Binding StatusTexto}" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                    <Button Grid.Row="0" Grid.Column="0" Text="+ Manutenção" Command="{Binding NovaManutencaoCommand}" />
+                    <Button Grid.Row="0" Grid.Column="1" Text="+ Lembrete" Command="{Binding NovoLembreteCommand}" />
+                    <Button Grid.Row="1" Grid.Column="0" Text="Editar veículo" Command="{Binding EditarCommand}" />
+                    <Button Grid.Row="1" Grid.Column="1" Text="Excluir veículo" Command="{Binding ExcluirCommand}" TextColor="White" BackgroundColor="#C0392B" />
+                </Grid>
+
+                <Border Padding="14" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <Grid ColumnDefinitions="*,*">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="{Binding GastoTotal, StringFormat='R$ {0:N2}'}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="Gasto total" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{Binding CustoPorKmTexto}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="Custo por km" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label Text="Lembretes" FontAttributes="Bold" FontSize="16" />
+                <Label Text="Nenhum lembrete cadastrado." TextColor="Gray" IsVisible="{Binding SemLembretes}" />
+                <VerticalStackLayout Spacing="6" BindableLayout.ItemsSource="{Binding Lembretes}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Lembrete">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0" Text="{Binding Descricao}" />
+                                <Label Grid.Column="1" Text="{Binding Situacao}" TextColor="Gray" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Label Text="Histórico de manutenções" FontAttributes="Bold" FontSize="16" Margin="0,8,0,0" />
+                <Label Text="Nenhuma manutenção registrada ainda." TextColor="Gray" IsVisible="{Binding SemManutencoes}" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Manutencao">
+                <Border Margin="0,0,0,10" Padding="12" StrokeShape="RoundRectangle 10" Stroke="LightGray">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding TipoServico}" FontAttributes="Bold" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Custo, StringFormat='R$ {0:N2}'}" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Categoria}" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding SituacaoPagamento}" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="{Binding Data, StringFormat='{0:dd/MM/yyyy}'}" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding Km, StringFormat='{0:N0} km'}" TextColor="Gray" FontSize="13" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

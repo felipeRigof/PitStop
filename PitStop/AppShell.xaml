@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <Shell
-    x:Class="PitStop.AppShell"
+    x:Class="Pitstop.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:PitStop"
-    Title="PitStop">
+    xmlns:views="clr-namespace:Pitstop.Views"
+    Shell.FlyoutBehavior="Flyout"
+    Title="PITSTOP"
+    Shell.BackgroundColor="#2E7D32"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.FlyoutBackgroundColor="White"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="#2E7D32"
+    Shell.TabBarTitleColor="#2E7D32"
+    Shell.TabBarUnselectedColor="Gray">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="Início" Route="Inicio">
+        <ShellContent ContentTemplate="{DataTemplate views:InicioPage}" />
+    </FlyoutItem>
 
+    <FlyoutItem Title="Veículos" Route="Veiculos">
+        <ShellContent ContentTemplate="{DataTemplate views:VeiculosPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Acompanhamento" Route="Acompanhamento">
+        <ShellContent Title="Manutenções" Route="Manutencoes" ContentTemplate="{DataTemplate views:ManutencoesPage}" />
+        <ShellContent Title="Lembretes" Route="Lembretes" ContentTemplate="{DataTemplate views:LembretesPage}" />
+        <ShellContent Title="Relatório" Route="Relatorio" ContentTemplate="{DataTemplate views:RelatorioPage}" />
+    </FlyoutItem>
 </Shell>

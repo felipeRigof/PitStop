@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Pitstop.Views.RelatorioPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Pitstop.ViewModels"
+    xmlns:models="clr-namespace:Pitstop.Models"
+    x:DataType="vm:RelatorioViewModel"
+    Title="Relatório">
+
+    <CollectionView Margin="12" ItemsSource="{Binding Linhas}" SelectionMode="None">
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="12" Padding="0,0,0,12">
+                <Border Padding="16" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="{Binding CustoPorKmGeral}" FontSize="26" FontAttributes="Bold" />
+                        <Label Text="Custo de manutenção por km rodado" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Grid.Row="0" Grid.Column="0" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding GastoTotal, StringFormat='R$ {0:N2}'}" FontAttributes="Bold" FontSize="17" />
+                            <Label Text="Gasto total" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding QuantidadeManutencoes}" FontAttributes="Bold" FontSize="17" />
+                            <Label Text="Manutenções" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="0" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding GastoPago, StringFormat='R$ {0:N2}'}" FontAttributes="Bold" FontSize="17" />
+                            <Label Text="Já pago" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Padding="12" StrokeShape="RoundRectangle 12" Stroke="LightGray">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding GastoPendente, StringFormat='R$ {0:N2}'}" FontAttributes="Bold" FontSize="17" />
+                            <Label Text="A pagar" TextColor="Gray" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*">
+                    <Label Grid.Column="0" Text="{Binding Preventivas, StringFormat='Preventivas: {0}'}" />
+                    <Label Grid.Column="1" Text="{Binding Corretivas, StringFormat='Corretivas: {0}'}" />
+                </Grid>
+
+                <Label Text="Por veículo" FontAttributes="Bold" FontSize="16" Margin="0,8,0,0" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.EmptyView>
+            <Label Text="Cadastre veículos e manutenções para ver o relatório." TextColor="Gray" HorizontalOptions="Center" Margin="24" />
+        </CollectionView.EmptyView>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:LinhaRelatorio">
+                <Border Margin="0,0,0,10" Padding="12" StrokeShape="RoundRectangle 10" Stroke="LightGray">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                        <Label Grid.Row="0" Grid.Column="0" Text="{Binding Veiculo}" FontAttributes="Bold" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="{Binding Total, StringFormat='R$ {0:N2}'}" FontAttributes="Bold" />
+                        <Label Grid.Row="1" Grid.Column="0" Text="{Binding Registros, StringFormat='{0} manutenções'}" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding KmRodado, StringFormat='{0:N0} km rodados'}" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="2" Grid.Column="0" Text="Custo por km" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="{Binding CustoPorKm}" FontSize="13" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>

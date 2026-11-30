@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Pitstop.Views.LembretesPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Pitstop.ViewModels"
+    xmlns:models="clr-namespace:Pitstop.Models"
+    x:DataType="vm:LembretesViewModel"
+    Title="Lembretes">
+
+    <Grid RowDefinitions="Auto,*" Padding="12" RowSpacing="8">
+        <SearchBar Grid.Row="0" Placeholder="Buscar por descrição ou veículo" Text="{Binding Busca}" />
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Lembretes}" SelectionMode="Single" SelectedItem="{Binding Selecionado}">
+            <CollectionView.EmptyView>
+                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="24">
+                    <Label Text="Nenhum lembrete encontrado." HorizontalOptions="Center" FontSize="16" />
+                    <Label Text="Cadastre pelo detalhe de um veículo." HorizontalOptions="Center" TextColor="Gray" />
+                </StackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Lembrete">
+                    <Border Margin="0,0,0,10" Padding="12" StrokeShape="RoundRectangle 10" Stroke="LightGray">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Descricao}" FontAttributes="Bold" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding KmAlvo, StringFormat='{0:N0} km'}" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding NomeVeiculo}" TextColor="Gray" FontSize="13" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Situacao}" TextColor="Gray" FontSize="13" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

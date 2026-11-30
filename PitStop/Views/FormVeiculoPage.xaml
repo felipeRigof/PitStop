@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="Pitstop.Views.FormVeiculoPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Pitstop.ViewModels"
+    x:DataType="vm:FormVeiculoViewModel"
+    Title="{Binding Titulo}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Cancelar" Command="{Binding CancelarCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Image Source="{Binding FotoExibicao}" HeightRequest="140" Aspect="AspectFit" />
+            <Button Text="Escolher foto" Command="{Binding EscolherFotoCommand}" />
+
+            <Label Text="Nome do veículo" />
+            <Entry Text="{Binding Nome}" Placeholder="Ex: Meu Corolla" />
+
+            <Label Text="Modelo" />
+            <Entry Text="{Binding Modelo}" Placeholder="Ex: Toyota Corolla" />
+
+            <Label Text="Placa" />
+            <Entry Text="{Binding Placa}" Placeholder="Ex: ABC1D23" MaxLength="7" />
+
+            <Label Text="Ano" />
+            <Entry Text="{Binding Ano}" Placeholder="Ex: 2020" Keyboard="Numeric" />
+
+            <Label Text="Quilometragem atual" />
+            <Entry Text="{Binding Km}" Placeholder="Ex: 45000" Keyboard="Numeric" />
+
+            <Grid ColumnDefinitions="Auto,*">
+                <CheckBox Grid.Column="0" IsChecked="{Binding Ativo}" />
+                <Label Grid.Column="1" Text="Veículo ativo" VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="{Binding Erro}" TextColor="Red" IsVisible="{Binding TemErro}" />
+
+            <Button Text="Salvar" Command="{Binding SalvarCommand}" Margin="0,12,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
